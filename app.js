@@ -44,27 +44,36 @@
     });
   }
 
-  const triggerPrint = () => {
+  function prepareForPrint() {
     if (
       window.JagruthiUmbrella &&
       typeof window.JagruthiUmbrella.capturePrintSnapshot === "function"
     ) {
       window.JagruthiUmbrella.capturePrintSnapshot();
     }
+    if (window.gsap) {
+      window.gsap.globalTimeline.progress(1);
+    }
+    document
+      .querySelectorAll(
+        ".reveal, .purpose-col, .purpose-col-right, .garvse-stat, .garvse-overview-card, .garvse-kerala-card, .garvse-aims-card, .testimonials-grid .testimonial-card, .support-grid .support-card, .stakeholder-tags span, .invitation-card, .venue-details-card, .venue-map-card"
+      )
+      .forEach((el) => {
+        el.classList.add("is-visible");
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+  }
+
+  const triggerPrint = () => {
+    prepareForPrint();
     window.print();
   };
   if (printBrochureBtn) printBrochureBtn.addEventListener("click", triggerPrint);
   if (invitationPrintBtn) invitationPrintBtn.addEventListener("click", triggerPrint);
   if (footerPrintBtn) footerPrintBtn.addEventListener("click", triggerPrint);
 
-  window.addEventListener("beforeprint", () => {
-    if (
-      window.JagruthiUmbrella &&
-      typeof window.JagruthiUmbrella.capturePrintSnapshot === "function"
-    ) {
-      window.JagruthiUmbrella.capturePrintSnapshot();
-    }
-  });
+  window.addEventListener("beforeprint", prepareForPrint);
 
   // 3. Mobile Navigation Drawer
   const mobileToggle = document.getElementById("mobileMenuToggle");
@@ -77,8 +86,8 @@
       mobileToggle.setAttribute("aria-expanded", String(!isOpen));
     });
 
-    mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    mobileDrawer.querySelectorAll("a, button").forEach((item) => {
+      item.addEventListener("click", () => {
         mobileDrawer.hidden = true;
         mobileToggle.setAttribute("aria-expanded", "false");
       });
@@ -412,9 +421,6 @@
     }
 
     window.addEventListener("load", () => ScrollTrigger.refresh());
-    window.addEventListener("beforeprint", () => {
-      gsap.globalTimeline.progress(1);
-    });
   } else if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {

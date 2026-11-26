@@ -85,6 +85,15 @@
             Contrast
           </button>
         </div>
+        <button type="button" class="btn btn-docx" id="downloadDocxBtn" title="Download brochure as Word document (.docx)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <path d="M12 12v6" />
+            <path d="M9.5 15.5L12 18l2.5-2.5" />
+          </svg>
+          <span>DOCX</span>
+        </button>
         <button type="button" class="btn btn-print" id="printBrochureBtn" title="Save or print brochure as PDF">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M6 9V2h12v7" />
@@ -118,6 +127,7 @@
       <a href="#impact">Voices of Impact</a>
       <a href="#support">Partner &amp; Support Us</a>
       <a href="#venue">Venue &amp; Point of Contact</a>
+      <button type="button" class="mobile-nav-action" id="mobileDocxBtn">Download Brochure (.docx)</button>
     </div>
   </header>
 
@@ -792,6 +802,9 @@
             <button type="button" class="btn btn-secondary" id="invitationPrintBtn">
               Download Brochure PDF
             </button>
+            <button type="button" class="btn btn-docx-inv" id="invitationDocxBtn">
+              Download Brochure (.docx)
+            </button>
           </div>
         </article>
       </div>
@@ -976,6 +989,7 @@
           <li><a href="#invitation">Invitation to Participate</a></li>
           <li><a href="#venue">Venue &amp; Point of Contact</a></li>
           <li><button type="button" class="footer-print-link" id="footerPrintBtn">Save / Print Brochure PDF</button></li>
+          <li><button type="button" class="footer-print-link" id="footerDocxBtn">Download Brochure (.docx)</button></li>
         </ul>
       </div>
     </div>
@@ -993,6 +1007,8 @@
   <script defer src="./vendor/lenis/lenis.min.js"></script>
   <script defer src="./vendor/gsap/gsap.min.js"></script>
   <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/docx/docx.iife.js"></script>
+  <script defer src="./export-docx.js"></script>
   <script defer src="./app.js"></script>
   <script type="module" src="./umbrella-3d.js"></script>
 </body>
