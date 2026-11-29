@@ -9,7 +9,9 @@
   const PAGE_USABLE_DXA = 9746; // A4 (11906 dxa) minus 1080 dxa left + right margins
 
   function cleanText(el) {
-    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    if (!el) return "";
+    const raw = typeof el === "string" ? el : el.textContent;
+    return raw ? raw.replace(/\s+/g, " ").trim() : "";
   }
 
   function queryTexts(selector) {
@@ -74,8 +76,10 @@
     const eventVenue = cleanText(document.querySelector(".hero-meta-venue .hero-meta-value"));
 
     const partners = Array.from(document.querySelectorAll(".mini-partner-card")).map((card) => ({
+      role: cleanText(card.getAttribute("data-docx-role")) || cleanText(card.querySelector(".partner-role-pill")) || "GarvSe Partner",
       name: cleanText(card.querySelector(".mini-partner-info strong")),
-      region: cleanText(card.querySelector(".mini-partner-info span"))
+      region: cleanText(card.querySelector(".partner-district")) || cleanText(card.querySelector(".mini-partner-info > span:last-child")),
+      isSrc: card.classList.contains("mini-partner-card--src")
     }));
 
     const aboutParagraphs = queryTexts("#overview .purpose-text");
@@ -348,56 +352,70 @@
       })
     );
 
-    // GarvSe Partners Table
+    // GarvSe Partners & State Resource Centre Table
     if (data.partners.length) {
       docChildren.push(
-        makeSectionEyebrow("Kerala Network Collaboration"),
-        makeSectionHeading("GarvSe Partners"),
+        makeSectionEyebrow("Kerala Network & State Resource Centre"),
+        makeSectionHeading("GarvSe Partners & State Resource Centre"),
         new Table({
           width: { size: PAGE_USABLE_DXA, type: WidthType.DXA },
           layout: TableLayoutType.FIXED,
-          columnWidths: [4873, 4873],
+          columnWidths: [3400, 3446, 2900],
           rows: [
             new TableRow({
               tableHeader: true,
               children: [
                 new TableCell({
-                  width: { size: 4873, type: WidthType.DXA },
+                  width: { size: 3400, type: WidthType.DXA },
                   borders: makeBorders("0E2644", 6),
                   shading: { type: ShadingType.CLEAR, fill: "0E2644" },
                   margins: makeCellMargins(90, 90, 140, 140),
-                  children: [new Paragraph({ children: [new TextRun({ text: "Partner Organisation", bold: true, size: 20, color: "FFFFFF", font: "Calibri" })] })]
+                  children: [new Paragraph({ children: [new TextRun({ text: "Organisation", bold: true, size: 20, color: "FFFFFF", font: "Calibri" })] })]
                 }),
                 new TableCell({
-                  width: { size: 4873, type: WidthType.DXA },
+                  width: { size: 3446, type: WidthType.DXA },
                   borders: makeBorders("0E2644", 6),
                   shading: { type: ShadingType.CLEAR, fill: "0E2644" },
                   margins: makeCellMargins(90, 90, 140, 140),
-                  children: [new Paragraph({ children: [new TextRun({ text: "Kerala Coverage Districts", bold: true, size: 20, color: "FFFFFF", font: "Calibri" })] })]
+                  children: [new Paragraph({ children: [new TextRun({ text: "Role", bold: true, size: 20, color: "FFFFFF", font: "Calibri" })] })]
+                }),
+                new TableCell({
+                  width: { size: 2900, type: WidthType.DXA },
+                  borders: makeBorders("0E2644", 6),
+                  shading: { type: ShadingType.CLEAR, fill: "0E2644" },
+                  margins: makeCellMargins(90, 90, 140, 140),
+                  children: [new Paragraph({ children: [new TextRun({ text: "District Coverage", bold: true, size: 20, color: "FFFFFF", font: "Calibri" })] })]
                 })
               ]
             }),
-            ...data.partners.map(
-              (partner, idx) =>
-                new TableRow({
-                  children: [
-                    new TableCell({
-                      width: { size: 4873, type: WidthType.DXA },
-                      borders: makeBorders(),
-                      shading: { type: ShadingType.CLEAR, fill: idx % 2 === 0 ? "FFFFFF" : "F6F9FE" },
-                      margins: makeCellMargins(85, 85, 140, 140),
-                      children: [new Paragraph({ children: [new TextRun({ text: partner.name, bold: true, size: 20, color: "0E2644", font: "Calibri" })] })]
-                    }),
-                    new TableCell({
-                      width: { size: 4873, type: WidthType.DXA },
-                      borders: makeBorders(),
-                      shading: { type: ShadingType.CLEAR, fill: idx % 2 === 0 ? "FFFFFF" : "F6F9FE" },
-                      margins: makeCellMargins(85, 85, 140, 140),
-                      children: [new Paragraph({ children: [new TextRun({ text: partner.region, size: 20, color: "293E59", font: "Calibri" })] })]
-                    })
-                  ]
-                })
-            )
+            ...data.partners.map((partner, idx) => {
+              const rowFill = partner.isSrc ? "EEF9F4" : idx % 2 === 0 ? "FFFFFF" : "F6F9FE";
+              return new TableRow({
+                children: [
+                  new TableCell({
+                    width: { size: 3400, type: WidthType.DXA },
+                    borders: makeBorders(),
+                    shading: { type: ShadingType.CLEAR, fill: rowFill },
+                    margins: makeCellMargins(85, 85, 140, 140),
+                    children: [new Paragraph({ children: [new TextRun({ text: partner.name, bold: true, size: 20, color: "0E2644", font: "Calibri" })] })]
+                  }),
+                  new TableCell({
+                    width: { size: 3446, type: WidthType.DXA },
+                    borders: makeBorders(),
+                    shading: { type: ShadingType.CLEAR, fill: rowFill },
+                    margins: makeCellMargins(85, 85, 140, 140),
+                    children: [new Paragraph({ children: [new TextRun({ text: partner.role, bold: partner.isSrc, size: 19, color: partner.isSrc ? "095E43" : "293E59", font: "Calibri" })] })]
+                  }),
+                  new TableCell({
+                    width: { size: 2900, type: WidthType.DXA },
+                    borders: makeBorders(),
+                    shading: { type: ShadingType.CLEAR, fill: rowFill },
+                    margins: makeCellMargins(85, 85, 140, 140),
+                    children: [new Paragraph({ children: [new TextRun({ text: partner.region, size: 20, color: "293E59", font: "Calibri" })] })]
+                  })
+                ]
+              });
+            })
           ]
         })
       );
